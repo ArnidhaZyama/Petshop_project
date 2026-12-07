@@ -1,0 +1,426 @@
+
+.notifikasi-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 24px;
+    color: #49362c;
+}
+
+.notifikasi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.notifikasi-header h1 {
+    margin: 0 0 7px;
+    font-size: 28px;
+}
+
+.notifikasi-header p {
+    margin: 0;
+    color: #88776d;
+}
+
+.btn-baca-semua,
+.btn-notifikasi {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    background: #f5822a;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-baca-semua:hover,
+.btn-notifikasi:hover {
+    background: #dc6d1c;
+}
+
+.notifikasi-list {
+    display: grid;
+    gap: 13px;
+}
+
+.notifikasi-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #ffe2c4;
+    border-radius: 13px;
+    background: white;
+}
+
+.notifikasi-item.belum-dibaca {
+    background: #fff7ed;
+    border-left: 4px solid #f5822a;
+}
+
+.notifikasi-icon {
+    font-size: 25px;
+}
+
+.notifikasi-content {
+    flex: 1;
+}
+
+.notifikasi-content h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+}
+
+.notifikasi-content p {
+    margin: 0 0 8px;
+    color: #6f625b;
+    line-height: 1.5;
+}
+
+.notifikasi-content small {
+    color: #9b8b80;
+}
+
+.notifikasi-kosong {
+    text-align: center;
+    padding: 65px 20px;
+    background: white;
+    border: 1px solid #ffe2c4;
+    border-radius: 13px;
+}
+
+.notifikasi-kosong div {
+    font-size: 40px;
+}
+
+.notifikasi-kosong h3 {
+    margin-bottom: 8px;
+}
+
+.notifikasi-kosong p {
+    color: #88776d;
+}
+
+.notifikasi-alert {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background: #eaf7ed;
+    color: #28633b;
+}
+
+.notifikasi-pagination {
+    margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+    .notifikasi-header,
+    .notifikasi-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =====================================
+   PAGINATION NOTIFIKASI - FINAL
+===================================== */
+
+.notifikasi-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 25px 0;
+    width: 100%;
+}
+
+/* Sembunyikan informasi jumlah data */
+.notifikasi-pagination nav > div:first-child {
+    display: none !important;
+}
+
+/* Container navigasi */
+.notifikasi-pagination nav > div:last-child {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Daftar tombol pagination */
+.notifikasi-pagination nav > div:last-child > span,
+.notifikasi-pagination nav > div:last-child > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px;
+}
+
+/* Nomor halaman dan tombol panah */
+.notifikasi-pagination a,
+.notifikasi-pagination span[aria-current="page"],
+.notifikasi-pagination span[aria-disabled="true"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border: 1px solid #ffe2c4 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #49362c !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+}
+
+/* Ukuran ikon panah */
+.notifikasi-pagination svg {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    max-width: 14px !important;
+    min-height: 14px !important;
+    max-height: 14px !important;
+    display: block !important;
+}
+
+/* Halaman aktif */
+.notifikasi-pagination span[aria-current="page"] {
+    background: #f5822a !important;
+    border-color: #f5822a !important;
+    color: #ffffff !important;
+}
+
+/* Hover */
+.notifikasi-pagination a:hover {
+    background: #fff0df !important;
+    border-color: #f5822a !important;
+    color: #dc6d1c !important;
+}
+
+/* Tombol nonaktif */
+.notifikasi-pagination span[aria-disabled="true"] {
+    background: #fffaf4 !important;
+    color: #b9a99e !important;
+}
+
+/* =========================================
+   DROPDOWN NOTIFIKASI NAVBAR
+========================================= */
+
+/* Posisi wadah dropdown */
+.notifikasi-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Tombol lonceng */
+.notifikasi-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+/* Hilangkan tanda panah bawaan details */
+.notifikasi-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.notifikasi-trigger::marker {
+    content: "";
+    display: none;
+}
+
+.notifikasi-trigger:hover {
+    background: #fff0df;
+}
+
+/* Badge jumlah notifikasi */
+.notifikasi-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #e53935;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* Panel dropdown: tertutup secara default */
+.notifikasi-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: -12px;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    background: #ffffff;
+    border: 1px solid #ffe2c4;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(73, 54, 44, 0.16);
+    z-index: 1100;
+    overflow: hidden;
+}
+
+/* Panel muncul ketika lonceng diklik */
+.notifikasi-dropdown[open] .notifikasi-panel {
+    display: block;
+}
+
+/* Header dropdown */
+.notifikasi-panel-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid #f3e7dc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.notifikasi-panel-header h3 {
+    margin: 0;
+    color: #49362c;
+    font-size: 16px;
+}
+
+.notifikasi-panel-header span {
+    color: #f5822a;
+    font-size: 11px;
+}
+
+/* Daftar notifikasi */
+.notifikasi-panel-list {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.notifikasi-preview {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #f5eee8;
+}
+
+.notifikasi-preview.belum-dibaca {
+    background: #fff7ed;
+}
+
+.notifikasi-preview-icon {
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.notifikasi-preview-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notifikasi-preview-content h4 {
+    margin: 0 0 5px;
+    color: #49362c;
+    font-size: 13px;
+}
+
+.notifikasi-preview-content p {
+    margin: 0 0 6px;
+    color: #88776d;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.notifikasi-preview-content small {
+    color: #a18e82;
+    font-size: 10px;
+}
+
+/* Tombol lihat */
+.notifikasi-lihat {
+    padding: 5px 8px;
+    color: #f5822a;
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.notifikasi-lihat:hover {
+    color: #dc6d1c;
+}
+
+/* Lihat semua */
+.notifikasi-semua {
+    display: block;
+    padding: 14px;
+    text-align: center;
+    color: #f5822a;
+    background: #fffaf4;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.notifikasi-semua:hover {
+    background: #fff0df;
+}
+
+/* Kondisi kosong */
+.notifikasi-empty {
+    padding: 25px 15px;
+    text-align: center;
+    color: #88776d;
+    font-size: 13px;
+}
+
+.notifikasi-empty span {
+    font-size: 28px;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .notifikasi-panel {
+        right: -55px;
+        width: 330px;
+    }
+}
+/* Hilangkan tulisan Showing / informasi jumlah data */
+.notifikasi-pagination nav > div:first-child {
+    display: none !important;
+}
+
+/* Jika menggunakan struktur pagination Tailwind */
+.notifikasi-pagination nav p {
+    display: none !important;
+}

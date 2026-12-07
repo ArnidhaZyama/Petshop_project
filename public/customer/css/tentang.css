@@ -1,0 +1,512 @@
+/* =====================================
+   HALAMAN TENTANG KAMI
+===================================== */
+
+.about-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 65px 7%;
+    background: #fff7ed;
+    border-radius: 0 0 28px 28px;
+}
+
+.about-hero-content {
+    flex: 1;
+}
+
+.about-label,
+.section-label {
+    display: inline-block;
+    color: #f5822a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.about-label {
+    padding: 9px 16px;
+    background: #fff0df;
+    border-radius: 30px;
+}
+
+.about-hero h1 {
+    max-width: 570px;
+    color: #49362c;
+    font-size: 43px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 20px 0;
+}
+
+.about-hero h1 span,
+.about-profile h2 span,
+.about-section-heading h2 span {
+    color: #f5822a;
+}
+
+.about-hero-content p {
+    max-width: 520px;
+    color: #88776d;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    color: white;
+    background: #f5822a;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.about-button:hover {
+    color: white;
+    background: #dc6d1c;
+    transform: translateY(-3px);
+}
+
+.about-hero-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 330px;
+}
+
+.about-image-circle {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #ffdfbd;
+    border-radius: 50%;
+}
+
+.about-hero-image img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+    max-height: 330px;
+    object-fit: contain;
+}
+
+
+/* PROFIL PETSHOP */
+
+.about-profile {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    padding: 85px 7%;
+}
+
+.about-profile-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    background: #fff0df;
+    border-radius: 25px;
+}
+
+.about-profile-image img {
+    width: 90%;
+    max-width: 350px;
+    object-fit: contain;
+}
+
+.about-profile-content {
+    flex: 1;
+}
+
+.about-profile h2 {
+    color: #49362c;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 20px;
+}
+
+.about-profile-content p {
+    color: #88776d;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    margin-top: 20px;
+    background: #fff7ed;
+    border-left: 4px solid #f5822a;
+    border-radius: 10px;
+    color: #49362c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.about-highlight i {
+    color: #f5822a;
+    font-size: 19px;
+}
+
+
+/* LAYANAN */
+
+.about-services {
+    padding: 75px 7%;
+    background: #fffaf4;
+}
+
+.about-section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-section-heading h2 {
+    color: #49362c;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.about-section-heading p {
+    color: #88776d;
+    font-size: 14px;
+}
+
+.about-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.about-service-card {
+    padding: 28px 22px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #ffe2c4;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.about-service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(73, 54, 44, .08);
+}
+
+.service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    color: #f5822a;
+    background: #fff0df;
+    border-radius: 18px;
+    font-size: 25px;
+}
+
+.about-service-card h3 {
+    color: #49362c;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.about-service-card p {
+    color: #88776d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* KEUNGGULAN */
+
+.about-advantages {
+    padding: 75px 7%;
+}
+
+.advantage-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.advantage-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 23px;
+    background: #fff7ed;
+    border-radius: 15px;
+}
+
+.advantage-item > i {
+    color: #f5822a;
+    font-size: 23px;
+}
+
+.advantage-item h3 {
+    color: #49362c;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.advantage-item p {
+    color: #88776d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* KONTAK */
+
+.about-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 55px 7%;
+    margin: 20px 7%;
+    background: #fff0df;
+    border-radius: 25px;
+}
+
+.about-contact-content {
+    flex: 1;
+}
+
+.about-contact h2 {
+    max-width: 480px;
+    color: #49362c;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.about-contact-content > p {
+    color: #88776d;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.contact-information {
+    display: grid;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-item > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: #f5822a;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.contact-item strong {
+    color: #49362c;
+    font-size: 14px;
+}
+
+.contact-item p {
+    color: #88776d;
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+.about-contact-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 270px;
+    height: 270px;
+    flex-shrink: 0;
+    color: #f5822a;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.about-contact-decoration i {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.about-contact-decoration span {
+    color: #49362c;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.about-contact-decoration p {
+    color: #88776d;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+/* CTA */
+
+.about-cta {
+    padding: 55px 20px;
+    margin: 65px 7%;
+    text-align: center;
+    background: #fff7ed;
+    border-radius: 25px;
+}
+
+.about-cta h2 {
+    color: #49362c;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.about-cta p {
+    color: #88776d;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .advantage-list {
+        grid-template-columns: 1fr;
+    }
+
+    .about-profile {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero,
+    .about-profile,
+    .about-contact {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-hero {
+        padding: 45px 6%;
+    }
+
+    .about-hero h1 {
+        font-size: 30px;
+    }
+
+    .about-hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-hero-image {
+        width: 100%;
+        min-height: 240px;
+    }
+
+    .about-image-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .about-hero-image img {
+        max-width: 280px;
+    }
+
+    .about-profile {
+        padding: 55px 6%;
+    }
+
+    .about-profile h2 {
+        font-size: 27px;
+    }
+
+    .about-profile-image {
+        width: 100%;
+        min-height: 230px;
+    }
+
+    .about-profile-image img {
+        max-width: 260px;
+    }
+
+    .about-services,
+    .about-advantages {
+        padding: 55px 6%;
+    }
+
+    .about-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .about-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-contact {
+        margin: 15px 6%;
+        padding: 40px 22px;
+    }
+
+    .about-contact h2 {
+        font-size: 25px;
+    }
+
+    .about-contact-decoration {
+        width: 220px;
+        height: 220px;
+    }
+
+    .about-contact-decoration i {
+        font-size: 48px;
+    }
+
+    .about-cta {
+        margin: 45px 6%;
+    }
+
+    .about-cta h2 {
+        font-size: 24px;
+    }
+}

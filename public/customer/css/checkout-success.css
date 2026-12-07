@@ -1,0 +1,370 @@
+
+/* ==============================
+   CHECKOUT SUCCESS PAGE
+============================== */
+
+.success-page {
+    min-height: 75vh;
+    padding: 45px 20px;
+    background: #fffaf4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: #49362c;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border: 1px solid #ffe2c4;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(73, 54, 44, 0.07);
+}
+
+/* Ikon sukses */
+
+.success-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #fff0df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-icon span {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #f5822a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Heading */
+
+.success-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.success-label {
+    display: inline-block;
+    color: #e87520;
+    background: #fff0df;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.success-heading h1 {
+    font-size: 27px;
+    color: #49362c;
+    margin: 0 0 10px;
+    line-height: 1.35;
+}
+
+.success-heading p {
+    color: #88776d;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 490px;
+    margin: 0 auto;
+}
+
+/* Nomor pesanan */
+
+.order-number-box {
+    background: #fff7ed;
+    border: 1px dashed #f5b477;
+    border-radius: 14px;
+    padding: 19px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.order-number-box > span:first-child {
+    display: block;
+    color: #88776d;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.order-number {
+    color: #e87520;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+}
+
+.order-status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 13px;
+    background: #ffdfbd;
+    color: #9b4c14;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Section */
+
+.success-section {
+    margin-top: 25px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f1e7df;
+    margin-bottom: 15px;
+}
+
+.section-icon {
+    width: 36px;
+    height: 36px;
+    background: #fff0df;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.section-title h3 {
+    color: #49362c;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Informasi penerima */
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.info-item span {
+    color: #88776d;
+    flex-shrink: 0;
+}
+
+.info-item strong {
+    color: #49362c;
+    text-align: right;
+    font-weight: 600;
+}
+
+.address-item strong {
+    max-width: 65%;
+}
+
+/* Produk */
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f3eee9;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.product-info strong {
+    color: #49362c;
+    font-size: 14px;
+}
+
+.product-info span {
+    color: #88776d;
+    font-size: 12px;
+}
+
+.product-subtotal {
+    color: #49362c;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Total pembayaran */
+
+.total-payment {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0 5px;
+}
+
+.total-payment span {
+    color: #49362c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.total-payment strong {
+    color: #e87520;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* Tombol */
+
+.success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 30px;
+}
+
+.btn-success {
+    min-height: 47px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: #f5822a;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #dc6d1c;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #fff0df;
+    color: #a9571d;
+    border: 1px solid #ffdfbd;
+}
+
+.btn-secondary:hover {
+    background: #ffdfbd;
+    color: #874313;
+}
+
+.btn-back {
+    text-align: center;
+    color: #88776d;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px;
+}
+
+.btn-back:hover {
+    color: #e87520;
+}
+
+/* Footer */
+
+.success-footer {
+    border-top: 1px solid #f1e7df;
+    margin-top: 25px;
+    padding-top: 18px;
+    text-align: center;
+    color: #9a8b81;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.success-footer span {
+    margin-right: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .success-page {
+        padding: 25px 12px;
+    }
+
+    .success-card {
+        padding: 25px 18px;
+        border-radius: 17px;
+    }
+
+    .success-heading h1 {
+        font-size: 22px;
+    }
+
+    .success-heading p {
+        font-size: 13px;
+    }
+
+    .order-number {
+        font-size: 17px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .info-item strong {
+        text-align: left;
+    }
+
+    .address-item strong {
+        max-width: 100%;
+    }
+
+    .product-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .product-subtotal {
+        align-self: flex-end;
+    }
+
+    .total-payment strong {
+        font-size: 17px;
+    }
+}

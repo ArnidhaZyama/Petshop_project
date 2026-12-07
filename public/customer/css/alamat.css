@@ -1,0 +1,675 @@
+/* =========================================
+   CUSTOMER - ALAMAT PENGIRIMAN
+========================================= */
+
+.alamat-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 0 50px;
+    color: #49362c;
+}
+
+.alamat-eyebrow {
+    display: inline-block;
+    color: #d9792b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.alamat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    margin-bottom: 28px;
+    border: 1px solid #ffe2c4;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #fff7ed, #fffaf4);
+}
+
+.alamat-header h1,
+.alamat-form-header h1 {
+    font-size: 29px;
+    margin: 0 0 9px;
+    color: #49362c;
+}
+
+.alamat-header h1 span {
+    color: #f5822a;
+}
+
+.alamat-header p,
+.alamat-form-header p {
+    color: #88776d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.alamat-header-icon,
+.alamat-form-header-icon {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: #ffead5;
+    color: #e87924;
+    font-size: 29px;
+}
+
+.alamat-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.alamat-toolbar h2 {
+    font-size: 21px;
+    margin: 0 0 5px;
+}
+
+.alamat-toolbar p {
+    font-size: 13px;
+    color: #96867c;
+    margin: 0;
+}
+
+.alamat-add-button,
+.alamat-submit-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    background: #f5822a;
+    border: 1px solid #f5822a;
+    border-radius: 10px;
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.alamat-add-button:hover,
+.alamat-submit-button:hover {
+    background: #dc6d1c;
+    border-color: #dc6d1c;
+    transform: translateY(-2px);
+}
+
+.alamat-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.alamat-card {
+    background: #fff;
+    border: 1px solid #f1e5da;
+    border-radius: 17px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(73, 54, 44, .04);
+    transition: .2s ease;
+}
+
+.alamat-card:hover {
+    border-color: #f7c99f;
+    box-shadow: 0 9px 25px rgba(73, 54, 44, .08);
+}
+
+.alamat-card-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.alamat-recipient-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    background: #fff0df;
+    color: #e87924;
+    font-size: 18px;
+}
+
+.alamat-recipient {
+    min-width: 0;
+    flex: 1;
+}
+
+.alamat-recipient h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.alamat-recipient p {
+    color: #88776d;
+    font-size: 13px;
+    margin: 0;
+}
+
+.alamat-main-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 9px;
+    border-radius: 20px;
+    background: #fff0df;
+    color: #d66b1d;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.alamat-card-divider {
+    height: 1px;
+    background: #f2e9e1;
+    margin: 19px 0;
+}
+
+.alamat-detail {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.alamat-detail-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #fff7ed;
+    color: #e87924;
+}
+
+.alamat-detail span {
+    display: block;
+    color: #9b8b81;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.alamat-detail p {
+    color: #625147;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 3px;
+    overflow-wrap: anywhere;
+}
+
+.alamat-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid #f2e9e1;
+    margin-top: 19px;
+    padding-top: 16px;
+}
+
+.alamat-card-actions form {
+    margin: 0;
+}
+
+.alamat-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.alamat-action.edit {
+    background: #fff0df;
+    color: #c96b25;
+}
+
+.alamat-action.primary {
+    background: #f5822a;
+    color: white;
+}
+
+.alamat-action.delete {
+    background: #fff0ee;
+    color: #c74c42;
+}
+
+.alamat-action:hover {
+    filter: brightness(.95);
+    transform: translateY(-1px);
+}
+
+.alamat-empty {
+    background: #fff;
+    border: 1px dashed #edcfb4;
+    border-radius: 18px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.alamat-empty-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 22px;
+    background: #fff0df;
+    color: #e87924;
+    font-size: 29px;
+}
+
+.alamat-empty h3 {
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.alamat-empty p {
+    max-width: 430px;
+    margin: 0 auto 22px;
+    color: #88776d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.alamat-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 16px;
+    border-radius: 11px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.alamat-alert ul {
+    margin: 6px 0 0 17px;
+}
+
+.alert-success {
+    color: #26734a;
+    background: #eaf7ee;
+    border: 1px solid #ccebd5;
+}
+
+.alert-error {
+    color: #ae3939;
+    background: #fff0ef;
+    border: 1px solid #f5d0cc;
+}
+
+/* FORM TAMBAH DAN EDIT */
+
+.alamat-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #8b7668;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.alamat-back:hover {
+    color: #e87924;
+}
+
+.alamat-form-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px 26px;
+    margin-bottom: 22px;
+    border: 1px solid #ffe2c4;
+    border-radius: 17px;
+    background: #fff7ed;
+}
+
+.alamat-form-header-icon {
+    width: 62px;
+    height: 62px;
+    font-size: 24px;
+    border-radius: 17px;
+}
+
+.alamat-form-header h1 {
+    font-size: 24px;
+}
+
+.alamat-form-card {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #f1e5da;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(73, 54, 44, .04);
+}
+
+.alamat-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #f1e8df;
+    margin-bottom: 20px;
+}
+
+.alamat-form-section-title > i {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff0df;
+    color: #e87924;
+    font-size: 17px;
+}
+
+.alamat-form-section-title h3 {
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.alamat-form-section-title p {
+    color: #98877c;
+    font-size: 12px;
+    margin: 0;
+}
+
+.alamat-form-section-title.address-title {
+    margin-top: 29px;
+}
+
+.alamat-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.alamat-field {
+    min-width: 0;
+}
+
+.alamat-field.full {
+    grid-column: 1 / -1;
+}
+
+.alamat-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #59473c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.alamat-field label span {
+    color: #e45c45;
+}
+
+.alamat-field input,
+.alamat-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e9ddd2;
+    border-radius: 9px;
+    outline: none;
+    background: #fffdfa;
+    color: #49362c;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.alamat-field input {
+    height: 45px;
+}
+
+.alamat-field textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.alamat-field input:focus,
+.alamat-field textarea:focus {
+    border-color: #f5822a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(245, 130, 42, .10);
+}
+
+.alamat-field input::placeholder,
+.alamat-field textarea::placeholder {
+    color: #b3a59b;
+}
+
+.alamat-field-error {
+    display: block;
+    color: #d04444;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.alamat-default-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 25px;
+    border: 1px solid #f1dfce;
+    border-radius: 11px;
+    background: #fffaf4;
+    cursor: pointer;
+}
+
+.alamat-default-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.default-checkbox-custom {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d7c7b9;
+    border-radius: 6px;
+    background: white;
+    color: white;
+    font-size: 11px;
+}
+
+.alamat-default-option input:checked + .default-checkbox-custom {
+    background: #f5822a;
+    border-color: #f5822a;
+}
+
+.alamat-default-option strong {
+    display: block;
+    color: #59473c;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.alamat-default-option small {
+    display: block;
+    color: #96867c;
+    font-size: 11px;
+}
+
+.alamat-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 22px;
+    margin-top: 25px;
+    border-top: 1px solid #f1e8df;
+}
+
+.alamat-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 19px;
+    border: 1px solid #e9ddd2;
+    border-radius: 9px;
+    background: white;
+    color: #725f53;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.alamat-cancel-button:hover {
+    background: #faf6f1;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 900px) {
+    .alamat-page {
+        padding: 22px 0 40px;
+    }
+
+    .alamat-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+    .alamat-page {
+        padding: 16px 0 30px;
+    }
+
+    .alamat-header {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .alamat-header h1 {
+        font-size: 23px;
+    }
+
+    .alamat-header p {
+        font-size: 12px;
+    }
+
+    .alamat-header-icon {
+        width: 53px;
+        height: 53px;
+        border-radius: 15px;
+        font-size: 21px;
+    }
+
+    .alamat-toolbar {
+        align-items: flex-start;
+    }
+
+    .alamat-toolbar h2 {
+        font-size: 18px;
+    }
+
+    .alamat-add-button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .alamat-card {
+        padding: 17px;
+    }
+
+    .alamat-card-top {
+        flex-wrap: wrap;
+    }
+
+    .alamat-main-badge {
+        margin-left: 60px;
+    }
+
+    .alamat-card-actions {
+        gap: 7px;
+    }
+
+    .alamat-action {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .alamat-form-header {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .alamat-form-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 19px;
+    }
+
+    .alamat-form-header h1 {
+        font-size: 20px;
+    }
+
+    .alamat-form-header p {
+        font-size: 11px;
+    }
+
+    .alamat-form-card {
+        padding: 19px 16px;
+    }
+
+    .alamat-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .alamat-field.full {
+        grid-column: auto;
+    }
+
+    .alamat-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .alamat-form-actions a,
+    .alamat-form-actions button {
+        width: 100%;
+    }
+
+    .alamat-empty {
+        padding: 38px 18px;
+    }
+}

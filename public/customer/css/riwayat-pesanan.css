@@ -1,0 +1,650 @@
+
+/* =========================================
+   RIWAYAT PESANAN - MODERN PETSHOP
+========================================= */
+
+.riwayat-page {
+    width: 92%;
+    max-width: 1250px;
+    margin: 38px auto 65px;
+    color: #49362c;
+}
+
+/* HEADER */
+
+.riwayat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 40px;
+    margin-bottom: 25px;
+    background: linear-gradient(115deg, #fff4e9, #ffe2c5);
+    border-radius: 22px;
+}
+
+.riwayat-eyebrow {
+    display: block;
+    color: #e87926;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.riwayat-header h1 {
+    margin: 10px 0;
+    color: #49362c;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.riwayat-header h1 span {
+    color: #f5822a;
+}
+
+.riwayat-header p {
+    color: #88776d;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.riwayat-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    color: #f5822a;
+    background: rgba(255, 255, 255, .65);
+    border-radius: 25px;
+    font-size: 37px;
+}
+
+
+/* SUMMARY */
+
+.riwayat-summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #f2e7dc;
+    border-radius: 17px;
+    box-shadow: 0 4px 16px rgba(73, 54, 44, .035);
+}
+
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    color: #f5822a;
+    background: #fff0df;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.riwayat-summary span {
+    color: #88776d;
+    font-size: 12px;
+}
+
+.riwayat-summary h2 {
+    margin: 4px 0;
+    color: #49362c;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.riwayat-summary h2 small {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.riwayat-summary p {
+    margin: 0;
+    color: #a08f82;
+    font-size: 11px;
+}
+
+
+/* ALERT */
+
+.riwayat-alert {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.alert-success {
+    color: #238451;
+    background: #eaf8ef;
+    border: 1px solid #ccebd7;
+}
+
+.alert-error {
+    color: #bd4141;
+    background: #fff0f0;
+    border: 1px solid #f4d0d0;
+}
+
+
+/* FILTER */
+
+.riwayat-filter-card {
+    padding: 24px;
+    margin-bottom: 32px;
+    background: #ffffff;
+    border: 1px solid #f2e7dc;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(73, 54, 44, .035);
+}
+
+.filter-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.filter-title h3 {
+    margin: 6px 0 0;
+    color: #49362c;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.filter-title > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #f5822a;
+    background: #fff0df;
+    border-radius: 12px;
+}
+
+.riwayat-filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.riwayat-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+    padding: 0 14px;
+    background: #fffaf6;
+    border: 1px solid #eee4dc;
+    border-radius: 11px;
+}
+
+.riwayat-select-wrapper i {
+    color: #f5822a;
+}
+
+.riwayat-select-wrapper select {
+    width: 100%;
+    height: 45px;
+    color: #49362c;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.riwayat-filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 45px;
+    padding: 0 20px;
+    color: #ffffff;
+    background: #f5822a;
+    border: none;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.riwayat-filter-button:hover {
+    background: #dc6d1c;
+    transform: translateY(-2px);
+}
+
+.riwayat-reset-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    padding: 0 17px;
+    color: #88776d;
+    background: #fff7ed;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.riwayat-reset-button:hover {
+    color: #e87926;
+}
+
+
+/* DAFTAR PESANAN */
+
+.riwayat-list-section {
+    margin-top: 15px;
+}
+
+.riwayat-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.riwayat-list-heading h2 {
+    margin: 6px 0 0;
+    color: #49362c;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.riwayat-count {
+    padding: 8px 13px;
+    color: #e87926;
+    background: #fff0df;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* KARTU PESANAN */
+
+.riwayat-order-card {
+    padding: 23px;
+    margin-bottom: 17px;
+    background: #ffffff;
+    border: 1px solid #f0e6dd;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(73, 54, 44, .035);
+    transition: .25s;
+}
+
+.riwayat-order-card:hover {
+    border-color: #f5c9a5;
+    box-shadow: 0 9px 22px rgba(73, 54, 44, .07);
+    transform: translateY(-2px);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.order-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.order-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: #f5822a;
+    background: #fff0df;
+    border-radius: 13px;
+    font-size: 20px;
+}
+
+.order-small-label {
+    color: #a18e7f;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.order-identity h3 {
+    margin: 4px 0;
+    color: #49362c;
+    font-size: 15px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.order-identity p {
+    margin: 0;
+    color: #98877a;
+    font-size: 11px;
+}
+
+.order-identity p i {
+    margin-right: 5px;
+    color: #f5822a;
+}
+
+
+/* STATUS */
+
+.order-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-pending {
+    color: #a16c13;
+    background: #fff4d8;
+}
+
+.status-processing {
+    color: #2878bd;
+    background: #eaf4ff;
+}
+
+.status-packed {
+    color: #8753bd;
+    background: #f4ebff;
+}
+
+.status-shipped {
+    color: #187e91;
+    background: #e5f7fa;
+}
+
+.status-completed {
+    color: #238451;
+    background: #e6f7ec;
+}
+
+.status-cancelled {
+    color: #c43e3e;
+    background: #ffe8e8;
+}
+
+
+/* PEMISAH */
+
+.order-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: #f1eae4;
+}
+
+
+/* INFORMASI TRANSAKSI */
+
+.order-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.order-information {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.order-info-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.order-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #f5822a;
+    background: #fff7ed;
+    border-radius: 11px;
+}
+
+.order-info-item span {
+    display: block;
+    margin-bottom: 5px;
+    color: #9b8a7e;
+    font-size: 10px;
+}
+
+.order-info-item strong {
+    display: block;
+    color: #49362c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.order-info-item .order-total {
+    color: #ed741f;
+    font-size: 15px;
+}
+
+
+/* TOMBOL DETAIL */
+
+.order-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-width: 145px;
+    padding: 12px 17px;
+    color: #ffffff;
+    background: #f5822a;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.order-detail-button:hover {
+    color: #ffffff;
+    background: #dc6d1c;
+    transform: translateY(-2px);
+}
+
+
+/* PESANAN KOSONG */
+
+.riwayat-empty {
+    padding: 65px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #efc9a8;
+    border-radius: 18px;
+}
+
+.empty-order-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    color: #f5822a;
+    background: #fff0df;
+    border-radius: 25px;
+    font-size: 35px;
+}
+
+.riwayat-empty h3 {
+    margin-bottom: 10px;
+    color: #49362c;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.riwayat-empty p {
+    max-width: 440px;
+    margin: 0 auto 22px;
+    color: #88776d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.empty-order-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    color: #ffffff;
+    background: #f5822a;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty-order-button:hover {
+    color: #ffffff;
+    background: #dc6d1c;
+}
+
+
+/* PAGINATION */
+
+.riwayat-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .riwayat-page {
+        width: 94%;
+        margin-top: 22px;
+    }
+
+    .riwayat-header {
+        padding: 25px 22px;
+    }
+
+    .riwayat-header h1 {
+        font-size: 27px;
+    }
+
+    .riwayat-header-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
+        border-radius: 18px;
+    }
+
+    .riwayat-filter-card {
+        padding: 19px;
+    }
+
+    .riwayat-filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .riwayat-select-wrapper {
+        width: 100%;
+        flex: auto;
+    }
+
+    .riwayat-filter-button,
+    .riwayat-reset-button {
+        width: 100%;
+    }
+
+    .riwayat-order-card {
+        padding: 17px;
+    }
+
+    .order-card-body {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .order-information {
+        gap: 20px;
+    }
+
+    .order-detail-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .riwayat-header {
+        gap: 10px;
+    }
+
+    .riwayat-header h1 {
+        font-size: 23px;
+    }
+
+    .riwayat-header p {
+        font-size: 11px;
+    }
+
+    .riwayat-header-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 21px;
+    }
+
+    .riwayat-summary {
+        padding: 17px;
+    }
+
+    .riwayat-list-heading h2 {
+        font-size: 19px;
+    }
+
+    .order-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-information {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .order-identity h3 {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,615 @@
+
+/* =========================================
+   CUSTOMER - KERANJANG BELANJA
+========================================= */
+
+.keranjang-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 0 55px;
+    color: #49362c;
+}
+
+.keranjang-eyebrow {
+    display: inline-block;
+    color: #d9792b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.keranjang-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #ffe2c4;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #fff7ed, #fffaf4);
+}
+
+.keranjang-header h1 {
+    margin: 0 0 9px;
+    font-size: 29px;
+    color: #49362c;
+}
+
+.keranjang-header h1 span {
+    color: #f5822a;
+}
+
+.keranjang-header p {
+    margin: 0;
+    color: #88776d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.keranjang-header-icon {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: #ffead5;
+    color: #e87924;
+    font-size: 29px;
+}
+
+.keranjang-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 16px;
+    border-radius: 11px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.alert-success {
+    color: #26734a;
+    background: #eaf7ee;
+    border: 1px solid #ccebd5;
+}
+
+.alert-error {
+    color: #ae3939;
+    background: #fff0ef;
+    border: 1px solid #f5d0cc;
+}
+
+.keranjang-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 28px 0 17px;
+}
+
+.keranjang-list-heading h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.keranjang-count {
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #fff0df;
+    color: #d66b1d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.keranjang-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+    align-items: start;
+}
+
+.keranjang-list {
+    min-width: 0;
+    padding: 8px 22px;
+    background: #fff;
+    border: 1px solid #f1e5da;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(73, 54, 44, .04);
+}
+
+.keranjang-item {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 19px;
+    padding: 21px 0;
+    border-bottom: 1px solid #f1e8df;
+}
+
+.keranjang-product-image {
+    width: 115px;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #fff7ed;
+}
+
+.keranjang-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.keranjang-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e5a36c;
+    font-size: 30px;
+}
+
+.keranjang-product-info {
+    min-width: 0;
+}
+
+.keranjang-product-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.keranjang-product-heading h3 {
+    margin: 2px 0 7px;
+    font-size: 16px;
+    color: #49362c;
+    overflow-wrap: anywhere;
+}
+
+.keranjang-product-label {
+    display: inline-block;
+    color: #a18e81;
+    font-size: 11px;
+}
+
+.keranjang-product-price {
+    flex-shrink: 0;
+    color: #df7929;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.keranjang-item-bottom {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.keranjang-update-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #88776d;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.keranjang-quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.keranjang-quantity-control input {
+    width: 68px;
+    height: 37px;
+    padding: 7px;
+    border: 1px solid #e9ddd2;
+    border-radius: 8px;
+    outline: none;
+    color: #49362c;
+    font-size: 13px;
+}
+
+.keranjang-quantity-control input:focus {
+    border-color: #f5822a;
+    box-shadow: 0 0 0 3px rgba(245, 130, 42, .10);
+}
+
+.keranjang-update-button,
+.keranjang-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 37px;
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.keranjang-update-button {
+    background: #fff0df;
+    color: #c96b25;
+}
+
+.keranjang-delete-button {
+    background: #fff0ee;
+    color: #c74c42;
+}
+
+.keranjang-update-button:hover,
+.keranjang-delete-button:hover {
+    filter: brightness(.96);
+    transform: translateY(-1px);
+}
+
+.keranjang-subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px dashed #eee1d5;
+    font-size: 12px;
+}
+
+.keranjang-subtotal span {
+    color: #96867c;
+}
+
+.keranjang-subtotal strong {
+    color: #49362c;
+    font-size: 13px;
+}
+
+.keranjang-continue-shopping {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 0;
+    color: #d9792b;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.keranjang-continue-shopping:hover {
+    color: #b95c17;
+}
+
+/* RINGKASAN */
+
+.keranjang-summary {
+    position: sticky;
+    top: 22px;
+    padding: 23px;
+    background: #fff;
+    border: 1px solid #f1e5da;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(73, 54, 44, .05);
+}
+
+.summary-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff0df;
+    color: #e87924;
+    font-size: 17px;
+}
+
+.summary-heading h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.summary-heading p {
+    margin: 0;
+    color: #98877c;
+    font-size: 11px;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #f0e7df;
+    margin: 19px 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #88776d;
+    font-size: 12px;
+}
+
+.summary-row strong {
+    color: #49362c;
+    font-size: 12px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.summary-total span {
+    color: #49362c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.summary-total strong {
+    color: #e87924;
+    font-size: 18px;
+    text-align: right;
+}
+
+.summary-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 17px;
+    color: #98877c;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.summary-note i {
+    color: #e87924;
+    margin-top: 2px;
+}
+
+.keranjang-checkout-button,
+.keranjang-primary-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 19px;
+    border: 0;
+    border-radius: 10px;
+    background: #f5822a;
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.keranjang-checkout-button:hover,
+.keranjang-primary-button:hover {
+    background: #dc6d1c;
+    transform: translateY(-2px);
+}
+
+.summary-benefit {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #98877c;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.summary-benefit i {
+    color: #e87924;
+}
+
+/* KERANJANG KOSONG */
+
+.keranjang-empty {
+    padding: 55px 25px;
+    background: #fff;
+    border: 1px dashed #edcfb4;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 19px;
+    border-radius: 24px;
+    background: #fff0df;
+    color: #e87924;
+    font-size: 31px;
+}
+
+.keranjang-empty h2 {
+    margin-bottom: 10px;
+    color: #49362c;
+    font-size: 21px;
+}
+
+.keranjang-empty p {
+    max-width: 440px;
+    margin: 0 auto;
+    color: #88776d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.keranjang-primary-button {
+    width: auto;
+    display: inline-flex;
+    margin-top: 22px;
+    padding: 12px 20px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .keranjang-layout {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 15px;
+    }
+
+    .keranjang-list {
+        padding: 5px 16px;
+    }
+
+    .keranjang-item {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .keranjang-product-image {
+        width: 90px;
+        height: 90px;
+    }
+
+    .keranjang-product-heading {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* HP */
+
+@media (max-width: 700px) {
+    .keranjang-page {
+        padding: 17px 0 35px;
+    }
+
+    .keranjang-header {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .keranjang-header h1 {
+        font-size: 23px;
+    }
+
+    .keranjang-header p {
+        font-size: 12px;
+    }
+
+    .keranjang-header-icon {
+        width: 53px;
+        height: 53px;
+        border-radius: 15px;
+        font-size: 21px;
+    }
+
+    .keranjang-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .keranjang-summary {
+        position: static;
+    }
+
+    .keranjang-list-heading h2 {
+        font-size: 18px;
+    }
+
+    .keranjang-item {
+        grid-template-columns: 82px minmax(0, 1fr);
+        gap: 12px;
+        padding: 17px 0;
+    }
+
+    .keranjang-product-image {
+        width: 82px;
+        height: 82px;
+    }
+
+    .keranjang-product-heading h3 {
+        font-size: 13px;
+    }
+
+    .keranjang-product-price {
+        font-size: 12px;
+    }
+
+    .keranjang-item-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 13px;
+    }
+
+    .keranjang-quantity-control {
+        flex-wrap: wrap;
+    }
+
+    .keranjang-subtotal {
+        font-size: 11px;
+    }
+
+    .keranjang-summary {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 400px) {
+    .keranjang-header {
+        padding: 16px;
+    }
+
+    .keranjang-header h1 {
+        font-size: 20px;
+    }
+
+    .keranjang-header-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .keranjang-list {
+        padding: 4px 12px;
+    }
+
+    .keranjang-item {
+        grid-template-columns: 68px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .keranjang-product-image {
+        width: 68px;
+        height: 68px;
+    }
+
+    .keranjang-update-button,
+    .keranjang-delete-button {
+        padding: 8px;
+        font-size: 10px;
+    }
+}

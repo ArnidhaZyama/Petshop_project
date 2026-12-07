@@ -1,0 +1,396 @@
+
+/* =========================================
+   MONITORING KEDALUWARSA
+========================================= */
+
+.expiry-page {
+    display: grid;
+    gap: 22px;
+    color: #49362c;
+}
+
+.expiry-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.expiry-heading h1 {
+    margin: 0 0 7px;
+    font-size: 27px;
+    color: #49362c;
+}
+
+.expiry-heading p {
+    margin: 0;
+    color: #88776d;
+    font-size: 14px;
+}
+
+.expiry-date {
+    padding: 10px 14px;
+    border: 1px solid #ffe2c4;
+    border-radius: 12px;
+    background: #fff7ed;
+    color: #79563e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* RINGKASAN */
+
+.expiry-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.expiry-card {
+    padding: 19px;
+    border: 1px solid #f1e7de;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(73, 54, 44, .04);
+}
+
+.expiry-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #88776d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.expiry-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.expiry-number {
+    margin: 13px 0 3px;
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #49362c;
+}
+
+.expiry-caption {
+    font-size: 12px;
+    color: #9b8c82;
+}
+
+.expiry-card.danger .expiry-icon {
+    background: #fff0ef;
+    color: #c0392b;
+}
+
+.expiry-card.warning .expiry-icon {
+    background: #fff5df;
+    color: #b7791f;
+}
+
+.expiry-card.safe .expiry-icon {
+    background: #edf8f0;
+    color: #27834a;
+}
+
+.expiry-card.unset .expiry-icon {
+    background: #f2f0ed;
+    color: #766b62;
+}
+
+/* PANEL DAFTAR PERSEDIAAN */
+
+.expiry-panel {
+    background: #fff;
+    border: 1px solid #f1e7de;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(73, 54, 44, .04);
+}
+
+.expiry-panel-head {
+    padding: 20px 21px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.expiry-panel-head h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: #49362c;
+}
+
+.expiry-panel-head p {
+    margin: 0;
+    color: #96877d;
+    font-size: 13px;
+}
+
+/* FILTER */
+
+.expiry-filters {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 0 21px 18px;
+}
+
+.expiry-filters input,
+.expiry-filters select {
+    height: 41px;
+    padding: 0 12px;
+    border: 1px solid #eadfd5;
+    border-radius: 10px;
+    background: #fff;
+    color: #49362c;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.expiry-filters input {
+    min-width: 220px;
+    flex: 1;
+}
+
+.expiry-filters input:focus,
+.expiry-filters select:focus {
+    border-color: #f5822a;
+    box-shadow: 0 0 0 3px rgba(245, 130, 42, .1);
+}
+
+/* BUTTON */
+
+.expiry-btn {
+    height: 41px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 10px;
+    background: #f5822a;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.expiry-btn:hover {
+    background: #df6d1d;
+}
+
+.expiry-btn-light {
+    background: #fff7ed;
+    color: #a85c22;
+    border: 1px solid #ffe2c4;
+}
+
+/* TABEL */
+
+.expiry-table-wrap {
+    overflow-x: auto;
+}
+
+.expiry-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.expiry-table th {
+    padding: 13px 16px;
+    background: #fffaf5;
+    color: #88776d;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    border-top: 1px solid #f3ece5;
+    border-bottom: 1px solid #f3ece5;
+}
+
+.expiry-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #f4eee8;
+    font-size: 13px;
+    color: #5b493e;
+}
+
+.expiry-table tbody tr:hover {
+    background: #fffdfb;
+}
+
+.expiry-product {
+    font-weight: 700;
+    color: #49362c;
+}
+
+.expiry-sub {
+    display: block;
+    margin-top: 4px;
+    color: #a09288;
+    font-size: 11px;
+}
+
+.expiry-stock {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* STATUS KEDALUWARSA */
+
+.expiry-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.expiry-status:before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-expired {
+    background: #fff0ef;
+    color: #c0392b;
+}
+
+.status-soon {
+    background: #fff5df;
+    color: #a96b0c;
+}
+
+.status-safe {
+    background: #edf8f0;
+    color: #27834a;
+}
+
+.status-unset {
+    background: #f2f0ed;
+    color: #766b62;
+}
+
+.expiry-empty {
+    text-align: center !important;
+    padding: 36px !important;
+    color: #9b8c82 !important;
+}
+
+/* FOOTER DAN PAGINATION */
+
+.expiry-footer {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: #95877d;
+    font-size: 12px;
+}
+
+.expiry-footer nav p {
+    display: none;
+}
+
+.expiry-footer nav > div:first-child {
+    display: none;
+}
+
+.expiry-footer nav span[aria-current="page"] span,
+.expiry-footer nav a span {
+    min-width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.expiry-footer nav a {
+    color: #a85c22;
+}
+
+.expiry-footer nav span[aria-current="page"] span {
+    background: #f5822a;
+    color: #fff;
+}
+
+/* CATATAN */
+
+.expiry-note {
+    padding: 14px 16px;
+    border: 1px solid #ffe2c4;
+    border-radius: 13px;
+    background: #fffaf4;
+    color: #806044;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .expiry-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .expiry-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .expiry-card {
+        padding: 14px;
+    }
+
+    .expiry-number {
+        font-size: 24px;
+    }
+
+    .expiry-heading h1 {
+        font-size: 23px;
+    }
+
+    .expiry-filters {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .expiry-filters input,
+    .expiry-filters select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .expiry-panel-head {
+        padding: 17px 14px 13px;
+    }
+
+    .expiry-footer {
+        padding: 13px 14px;
+    }
+}

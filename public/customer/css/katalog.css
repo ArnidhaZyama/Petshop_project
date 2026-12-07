@@ -1,0 +1,669 @@
+
+/* =========================================
+   KATALOG PRODUK - MODERN PETSHOP
+========================================= */
+
+.katalog-page {
+    max-width: 1450px;
+    width: 92%;
+    margin: 35px auto 65px;
+    color: #49362c;
+}
+
+/* HERO */
+
+.katalog-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 230px;
+    padding: 38px 50px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    border-radius: 25px;
+    background: linear-gradient(115deg, #fff2e4, #ffe0c0);
+}
+
+.katalog-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.katalog-eyebrow,
+.toolbar-label,
+.filter-subtitle {
+    color: #e87926;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.katalog-hero h1 {
+    margin: 12px 0;
+    color: #49362c;
+    font-size: 36px;
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+.katalog-hero h1 span {
+    color: #ed812d;
+}
+
+.katalog-hero p {
+    color: #88776d;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.katalog-hero-decoration {
+    position: relative;
+    width: 250px;
+    height: 150px;
+    flex-shrink: 0;
+}
+
+.paw-decoration {
+    position: absolute;
+    top: -25px;
+    right: 20px;
+    color: rgba(245, 130, 42, .18);
+    font-size: 105px;
+    transform: rotate(-20deg);
+}
+
+.pet-decoration {
+    position: absolute;
+    right: 20px;
+    bottom: -15px;
+    font-size: 82px;
+}
+
+
+/* LAYOUT */
+
+.katalog-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+
+/* SIDEBAR */
+
+.katalog-sidebar {
+    padding: 24px 20px;
+    background: #ffffff;
+    border: 1px solid #f3e8dd;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(73, 54, 44, .045);
+}
+
+.filter-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.filter-heading h3 {
+    color: #49362c;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 6px 0 0;
+}
+
+.filter-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: #e87926;
+    background: #fff0df;
+    border-radius: 11px;
+}
+
+.filter-group {
+    margin-bottom: 22px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #49362c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid #eee4dc;
+    border-radius: 11px;
+    background: #fffaf6;
+}
+
+.search-input-wrapper span {
+    color: #e87926;
+    font-size: 23px;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    color: #49362c;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.filter-group select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    color: #49362c;
+    background: #fffaf6;
+    border: 1px solid #eee4dc;
+    border-radius: 11px;
+    outline: none;
+    font-size: 12px;
+}
+
+.search-input-wrapper:focus-within,
+.filter-group select:focus {
+    border-color: #f5822a;
+    box-shadow: 0 0 0 3px rgba(245, 130, 42, .10);
+}
+
+.filter-submit {
+    width: 100%;
+    height: 44px;
+    color: #ffffff;
+    background: #f5822a;
+    border: none;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.filter-submit:hover {
+    background: #dc6d1c;
+    transform: translateY(-2px);
+}
+
+.filter-reset {
+    display: block;
+    margin-top: 12px;
+    padding: 11px;
+    text-align: center;
+    color: #88776d;
+    background: #fff7ed;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filter-reset:hover {
+    color: #e87926;
+}
+
+.sidebar-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    margin-top: 25px;
+    background: #fff7ed;
+    border-radius: 12px;
+}
+
+.sidebar-note span {
+    font-size: 21px;
+}
+
+.sidebar-note p {
+    color: #88776d;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* TOOLBAR */
+
+.katalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 5px 0 22px;
+}
+
+.toolbar-information h2 {
+    margin: 5px 0;
+    color: #49362c;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.toolbar-information p {
+    color: #88776d;
+    font-size: 12px;
+    margin: 0;
+}
+
+.toolbar-information p strong {
+    color: #49362c;
+}
+
+.toolbar-sort {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 15px;
+    color: #88776d;
+    background: #ffffff;
+    border: 1px solid #f0e5dc;
+    border-radius: 11px;
+    font-size: 11px;
+}
+
+.toolbar-sort strong {
+    color: #49362c;
+}
+
+
+/* GRID PRODUK */
+
+.produk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.produk-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #f1e8e0;
+    border-radius: 17px;
+    box-shadow: 0 4px 15px rgba(73, 54, 44, .035);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.produk-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(73, 54, 44, .09);
+}
+
+.produk-image-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 205px;
+    padding: 15px;
+    overflow: hidden;
+    background: #fffaf5;
+    text-decoration: none;
+}
+
+.produk-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .3s;
+}
+
+.produk-card:hover .produk-image {
+    transform: scale(1.06);
+}
+
+.produk-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tersedia-badge {
+    color: #238451;
+    background: #e6f7ec;
+}
+
+.habis-badge {
+    color: #c43e3e;
+    background: #ffe8e8;
+}
+
+.produk-no-image {
+    text-align: center;
+    color: #b49c8a;
+}
+
+.produk-no-image span {
+    font-size: 40px;
+}
+
+.produk-no-image p {
+    font-size: 11px;
+}
+
+.produk-information {
+    padding: 17px;
+}
+
+.produk-information h3 {
+    min-height: 40px;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.produk-information h3 a {
+    color: #49362c;
+    text-decoration: none;
+}
+
+.produk-information h3 a:hover {
+    color: #e87926;
+}
+
+.produk-price {
+    margin-bottom: 15px;
+    color: #e96f1e;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.produk-stock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    margin-bottom: 13px;
+    border-top: 1px solid #f3eee9;
+    font-size: 11px;
+    color: #88776d;
+}
+
+.stock-green {
+    color: #238451;
+}
+
+.stock-red {
+    color: #d13c3c;
+}
+
+.produk-detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    color: #ffffff;
+    background: #f5822a;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.produk-detail-button:hover {
+    color: #ffffff;
+    background: #dc6d1c;
+}
+
+.produk-detail-button span {
+    font-size: 17px;
+}
+
+
+/* PRODUK KOSONG */
+
+.produk-empty {
+    grid-column: 1 / -1;
+    padding: 65px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #edc9aa;
+    border-radius: 18px;
+}
+
+.empty-icon {
+    margin-bottom: 15px;
+    font-size: 55px;
+}
+
+.produk-empty h3 {
+    color: #49362c;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.produk-empty p {
+    max-width: 420px;
+    margin: 0 auto 20px;
+    color: #88776d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.produk-empty a {
+    display: inline-block;
+    padding: 11px 18px;
+    color: #ffffff;
+    background: #f5822a;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* PAGINATION */
+
+.katalog-pagination {
+    margin-top: 28px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .katalog-layout {
+        grid-template-columns: 235px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .produk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .katalog-page {
+        width: 94%;
+        margin-top: 22px;
+    }
+
+    .katalog-hero {
+        min-height: 200px;
+        padding: 30px 23px;
+    }
+
+    .katalog-hero h1 {
+        font-size: 26px;
+    }
+
+    .katalog-hero p {
+        max-width: 350px;
+        font-size: 12px;
+    }
+
+    .katalog-hero-decoration {
+        display: none;
+    }
+
+    .katalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .katalog-sidebar {
+        padding: 19px;
+    }
+
+    .katalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .toolbar-sort {
+        width: 100%;
+    }
+
+    .produk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .produk-image-wrapper {
+        height: 160px;
+        padding: 10px;
+    }
+
+    .produk-information {
+        padding: 12px;
+    }
+
+    .produk-information h3 {
+        font-size: 12px;
+    }
+
+    .produk-price {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .produk-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .produk-image-wrapper {
+        height: 210px;
+    }
+}
+
+/* =========================================
+   PAGINATION MODERN PETSHOP
+========================================= */
+
+.katalog-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    margin: 38px 0 15px;
+}
+
+/* Pembungkus angka pagination */
+.pagination-angka {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: 100%;
+}
+
+/* Tombol pagination */
+.pagination-angka-link,
+.pagination-angka-aktif,
+.pagination-titik {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 13px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+/* Nomor halaman biasa */
+.pagination-angka-link {
+    color: #665448;
+    background: #ffffff;
+    border: 1px solid #f0e4d9;
+    box-shadow: 0 3px 9px rgba(73, 54, 44, .04);
+}
+
+.pagination-angka-link:hover {
+    color: #ffffff;
+    background: #f5822a;
+    border-color: #f5822a;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(245, 130, 42, .22);
+}
+
+/* Halaman aktif */
+.pagination-angka-aktif {
+    color: #ffffff;
+    background: linear-gradient(135deg, #ffa34f, #ed741f);
+    border: 1px solid #ed741f;
+    box-shadow: 0 5px 13px rgba(237, 116, 31, .25);
+}
+
+/* Titik-titik */
+.pagination-titik {
+    min-width: 25px;
+    padding: 0 3px;
+    color: #a99585;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Informasi pagination jika tersedia */
+.katalog-pagination-info {
+    color: #88776d;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .pagination-angka {
+        gap: 6px;
+    }
+
+    .pagination-angka-link,
+    .pagination-angka-aktif,
+    .pagination-titik {
+        min-width: 35px;
+        height: 35px;
+        padding: 0 9px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+}
+

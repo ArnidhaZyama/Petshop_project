@@ -1,0 +1,349 @@
+
+/* =================================
+   PETSHOP CUSTOMER DESIGN SYSTEM
+================================= */
+
+:root {
+    --warna-utama: #F28A35;
+    --warna-hover: #DE7425;
+    --warna-gelap: #3C3029;
+    --warna-cream: #FFF8F0;
+    --warna-putih: #FFFFFF;
+    --warna-border: #E8E1DA;
+    --warna-teks: #4B4038;
+    --warna-secondary: #8A7D73;
+
+    --radius-kartu: 16px;
+    --bayangan: 0 4px 18px rgba(60,48,41,.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warna-cream);
+    color: var(--warna-teks);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.customer-main {
+    min-height: 70vh;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.customer-navbar {
+    background: var(--warna-putih);
+    border-bottom: 1px solid var(--warna-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1440px;
+    min-height: 76px;
+    margin: auto;
+    padding: 12px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--warna-gelap);
+    white-space: nowrap;
+}
+
+.brand-icon {
+    font-size: 30px;
+}
+
+.brand-dot {
+    color: var(--warna-utama);
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-menu a {
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.navbar-menu a:hover,
+.navbar-menu a.active {
+    background: #FFF0E1;
+    color: var(--warna-hover);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-search {
+    display: flex;
+    align-items: center;
+    background: #F5F3F1;
+    border-radius: 30px;
+    padding: 10px 15px;
+    width: 210px;
+}
+
+.navbar-search button {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    margin-right: 8px;
+    color: var(--warna-secondary);
+}
+
+.navbar-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+}
+
+.navbar-icon {
+    font-size: 23px;
+}
+
+.navbar-account {
+    position: relative;
+}
+
+.account-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    color: var(--warna-gelap);
+    font-weight: 600;
+}
+
+.account-avatar {
+    background: #FCE8D4;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    width: 180px;
+    background: white;
+    border: 1px solid var(--warna-border);
+    border-radius: 12px;
+    box-shadow: var(--bayangan);
+    padding: 8px;
+}
+
+.navbar-account:hover .account-dropdown,
+.navbar-account:focus-within .account-dropdown {
+    display: block;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--warna-teks);
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+    background: var(--warna-cream);
+    color: var(--warna-hover);
+}
+
+.mobile-menu-button {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.customer-footer {
+    background: var(--warna-gelap);
+    color: white;
+    margin-top: 60px;
+    padding: 45px 5% 20px;
+}
+
+.footer-container {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 35px;
+}
+
+.footer-brand h2 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.footer-brand p,
+.footer-contact p {
+    color: #D8C8BB;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.footer-links a {
+    color: #D8C8BB;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--warna-utama);
+}
+
+.footer-bottom {
+    max-width: 1300px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #66564B;
+    color: #D8C8BB;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1000px) {
+    .navbar-menu {
+        gap: 0;
+    }
+
+    .navbar-menu a {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .navbar-search {
+        width: 160px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar-container {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .mobile-menu-button {
+        display: block;
+    }
+
+    .navbar-menu {
+        display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navbar-menu.show {
+        display: flex;
+    }
+
+    .navbar-menu a {
+        padding: 12px;
+    }
+
+    .navbar-actions {
+        margin-left: auto;
+        gap: 10px;
+    }
+
+    .navbar-search {
+        width: 145px;
+    }
+
+    .account-name {
+        display: none;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-search {
+        width: 125px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
