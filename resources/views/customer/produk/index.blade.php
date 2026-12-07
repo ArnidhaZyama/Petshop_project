@@ -126,11 +126,6 @@
                     </p>
                 </div>
 
-                <div class="toolbar-sort">
-                    <span>Urutan:</span>
-                    <strong>Nama Produk</strong>
-                </div>
-
             </div>
 
 

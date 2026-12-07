@@ -20,6 +20,7 @@ use App\Http\Controllers\Customer\ProductCatalogController;
 use App\Http\Controllers\Customer\ProductDetailController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Customer\PetshopAddressController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -232,6 +233,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/tentang-kami', function () {
             return view('customer.tentang');
         })->name('customer.tentang');
+
+        // Halaman alamat petshop
+        Route::get('/alamat-petshop', [PetshopAddressController::class, 'index'])
+            ->name('customer.alamat-petshop');
 
     });
 
