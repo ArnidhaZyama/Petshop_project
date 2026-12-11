@@ -18,6 +18,7 @@ class Order extends Model
         'notes',
         'courier_name',
         'tracking_number',
+        'courier_id',
     ];
 
     public function user(): BelongsTo
@@ -32,5 +33,9 @@ class Order extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+    public function courier()
+    {
+        return $this->belongsTo(User::class, 'courier_id');
     }
 }

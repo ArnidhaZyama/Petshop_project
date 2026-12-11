@@ -3,6 +3,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\User;
+use Illuminate\Validation\Rule;
 use App\Notifications\StatusPesananNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,17 +20,23 @@ class OrderController extends Controller
     }
 
     // Menampilkan detail satu pesanan
+        // Menampilkan detail satu pesanan
     public function show($id)
     {
         $detailPesanan = Order::with([
             'user',
             'items',
             'payments',
+            'courier',
         ])->findOrFail($id);
+
+        $daftarKurir = User::where('role', 'courier')
+            ->orderBy('name')
+            ->get();
 
         return view(
             'admin.pesanan.detail',
-            compact('detailPesanan')
+            compact('detailPesanan', 'daftarKurir')
         );
     }
 
@@ -47,89 +55,62 @@ class OrderController extends Controller
         }
 
         $data = $request->validate([
-            'courier_name'    => ['required', 'string', 'max:100'],
+            'courier_id' => [
+                'required',
+                Rule::exists('users', 'id')->where('role', 'courier'),
+            ],
             'tracking_number' => ['required', 'string', 'max:100'],
         ], [
-            'courier_name.required'    => 'Nama kurir wajib diisi.',
-            'courier_name.max'         => 'Nama kurir maksimal 100 karakter.',
+            'courier_id.required'      => 'Kurir wajib dipilih.',
+            'courier_id.exists'        => 'Kurir yang dipilih tidak valid.',
             'tracking_number.required' => 'Nomor resi wajib diisi.',
             'tracking_number.max'      => 'Nomor resi maksimal 100 karakter.',
         ]);
 
-        $pesanan->update($data);
+        $kurir = User::findOrFail($data['courier_id']);
+
+        $pesanan->update([
+            'courier_id'      => $kurir->id,
+            'courier_name'    => $kurir->name,
+            'tracking_number' => $data['tracking_number'],
+        ]);
 
         return redirect()
             ->route('admin.pesanan.show', $pesanan->id)
             ->with('success', 'Informasi pengiriman berhasil disimpan.');
     }
 
-    // Mengubah status pesanan
+    // Mengubah status pesanan (Admin hanya sampai Dikemas)
     public function updateStatus(Request $request, $id)
     {
         $data = $request->validate([
-            'status' => [
-                'required',
-                'in:packed,shipped,completed',
-            ],
+            'status' => ['required', 'in:packed'],
         ]);
 
         $pesanan = Order::findOrFail($id);
 
-        // Aturan perpindahan status agar tidak melompati proses
-        $alurStatus = [
-            'processing' => 'packed',
-            'packed'     => 'shipped',
-            'shipped'    => 'completed',
-        ];
-
-        $statusSaatIni    = $pesanan->status;
-        $statusBerikutnya = $alurStatus[$statusSaatIni] ?? null;
-
-        if ($data['status'] !== $statusBerikutnya) {
+        // Admin hanya memindahkan Diproses -> Dikemas.
+        // Dikirim diubah oleh Kurir, Selesai dikonfirmasi oleh Pelanggan.
+        if ($pesanan->status !== 'processing') {
             return back()->with(
                 'error',
                 'Perubahan status tidak sesuai urutan proses pesanan.'
             );
         }
 
-        // Pesanan wajib memiliki nama kurir dan nomor resi sebelum dikirim.
-        if ($data['status'] === 'shipped') {
-            if (empty($pesanan->courier_name) || empty($pesanan->tracking_number)) {
-                return back()->with(
-                    'error',
-                    'Isi dan simpan nama kurir serta nomor resi terlebih dahulu sebelum mengubah status menjadi Dikirim.'
-                );
-            }
-        }
-
         $pesanan->update([
-            'status' => $data['status'],
+            'status' => 'packed',
         ]);
-        $statusNotifikasi = [
-            'packed'    => [
-                'Pesanan Sedang Dikemas',
-                'Pesanan kamu sedang dipersiapkan untuk dikirim.',
-            ],
-            'shipped'   => [
-                'Pesanan Telah Dikirim',
-                'Pesanan kamu telah dikirim. Silakan pantau informasi pengiriman.',
-            ],
-            'completed' => [
-                'Pesanan Selesai',
-                'Pesanan kamu telah selesai. Terima kasih telah berbelanja!',
-            ],
-        ];
 
-        [$judul, $pesan] = $statusNotifikasi[$data['status']];
-
-        $this->kirimNotifikasi($pesanan, $judul, $pesan);
+        $this->kirimNotifikasi(
+            $pesanan,
+            'Pesanan Sedang Dikemas',
+            'Pesanan kamu sedang dipersiapkan untuk dikirim.'
+        );
 
         return redirect()
             ->route('admin.pesanan.show', $pesanan->id)
-            ->with(
-                'success',
-                'Status pesanan berhasil diperbarui.'
-            );
+            ->with('success', 'Status pesanan berhasil diperbarui.');
     }
 
     // Menyetujui pesanan dengan metode COD

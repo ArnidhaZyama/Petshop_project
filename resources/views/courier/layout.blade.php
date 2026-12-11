@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('judul', 'Pesanan Saya') | Petshop Kurir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}?v=4">
+    @stack('styles')
+</head>
+
+<body>
+    <div class="admin-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="adminSidebar">
+            <a href="{{ route('courier.pesanan.index') }}" class="brand">
+                <span class="brand-mark">🐾</span>
+                <span class="brand-copy">
+                    <strong>Petshop</strong>
+                    <small>KURIR</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">MENU KURIR</div>
+            <nav class="side-nav">
+                <a href="{{ route('courier.pesanan.index') }}"
+                    class="side-link {{ request()->routeIs('courier.pesanan.*') ? 'active' : '' }}">
+                    <span class="side-icon">▤</span>
+                    <span>Pesanan Saya</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="side-link logout-link">
+                        <span class="side-icon">↪</span><span>Keluar</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="main-panel">
+            <header class="topbar">
+                <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+                <div class="breadcrumb">
+                    <span>Petshop</span><span class="crumb-separator">/</span>
+                    <strong>@yield('judul', 'Pesanan Saya')</strong>
+                </div>
+                <div class="topbar-right">
+                    <div class="admin-greeting">
+                        <span class="admin-avatar">{{ strtoupper(substr(Auth::user()->name ?? 'K', 0, 1)) }}</span>
+                        <span class="admin-user">
+                            <strong>{{ Auth::user()->name ?? 'Kurir' }}</strong>
+                            <small>Kurir</small>
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="page-content">
+                @if (session('success'))
+                    <div class="alert alert-success"><span>✓</span>{{ session('success') }}</div>
+                @endif
+                @if (session('error'))
+                    <div class="alert alert-error"><span>!</span>{{ session('error') }}</div>
+                @endif
+                @yield('konten')
+            </main>
+
+            <footer class="admin-footer">
+                <span>© {{ date('Y') }} Petshop Kurir</span>
+                <span>Antar dengan aman 🐾</span>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('adminSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const menuButton = document.getElementById('mobileMenu');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('sidebar-open');
+            overlay.classList.toggle('show');
+        }
+
+        menuButton?.addEventListener('click', toggleSidebar);
+        overlay?.addEventListener('click', toggleSidebar);
+    </script>
+    @stack('scripts')
+</body>
+
+</html>

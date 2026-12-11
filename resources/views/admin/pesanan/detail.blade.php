@@ -131,23 +131,29 @@
                     <h3>Informasi Pengiriman</h3>
 
                     <p style="margin:10px 0;">
-                        Masukkan nama kurir dan nomor resi sebelum pesanan diubah menjadi Dikirim.
+                        Pilih akun kurir dan masukkan nomor resi. Kurir akan mengubah status menjadi Dikirim saat paket diambil.
                     </p>
 
                     <form action="{{ route('admin.pesanan.updateShipping', $pesanan->id) }}" method="POST">
                         @csrf
                         @method('PATCH')
 
-                        {{-- Nama Kurir --}}
+                        {{-- Pilih Kurir --}}
                         <div style="margin-bottom:15px;">
-                            <label for="courier_name" style="display:block; margin-bottom:6px;">
-                                Nama Kurir
+                            <label for="courier_id" style="display:block; margin-bottom:6px;">
+                                Kurir
                             </label>
 
-                            <input type="text" id="courier_name" name="courier_name"
-                                value="{{ old('courier_name', $pesanan->courier_name) }}"
-                                placeholder="Contoh: JNE, J&T, SiCepat" maxlength="100" required
+                            <select id="courier_id" name="courier_id" required
                                 style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px;">
+                                <option value="">-- Pilih akun kurir --</option>
+                                @foreach ($daftarKurir as $kurir)
+                                    <option value="{{ $kurir->id }}"
+                                        @selected(old('courier_id', $pesanan->courier_id) == $kurir->id)>
+                                        {{ $kurir->name }}
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
 
                         {{-- Nomor Resi --}}
@@ -196,20 +202,8 @@
                 </div>
             @endif
 
-            @php
-                $alurStatus = [
-                    'processing' => 'packed',
-                    'packed' => 'shipped',
-                    'shipped' => 'completed',
-                ];
-
-                $statusBerikutnya = $alurStatus[$pesanan->status] ?? null;
-
-                $namaStatus = [
-                    'packed' => 'Dikemas',
-                    'shipped' => 'Dikirim',
-                    'completed' => 'Selesai',
-                ];
+           @php
+                $statusBerikutnya = $pesanan->status === 'processing' ? 'packed' : null;
             @endphp
 
             @if ($statusBerikutnya)
@@ -217,15 +211,14 @@
                     <h3>Update Status Pesanan</h3>
 
                     <p style="margin:10px 0;">
-                        Status berikutnya:
-                        <strong>{{ $namaStatus[$statusBerikutnya] }}</strong>
+                        Status berikutnya: <strong>Dikemas</strong>
                     </p>
 
                     <form action="{{ route('admin.pesanan.updateStatus', $pesanan->id) }}" method="POST">
                         @csrf
                         @method('PATCH')
 
-                        <input type="hidden" name="status" value="{{ $statusBerikutnya }}">
+                        <input type="hidden" name="status" value="packed">
 
                         <button type="submit" class="tombol-detail"
                             onclick="return confirm('Yakin ingin mengubah status pesanan?')">
@@ -233,6 +226,14 @@
                         </button>
                     </form>
                 </div>
+            @elseif ($pesanan->status === 'packed')
+                <p style="margin-top:20px; color:#946200;">
+                    Pesanan sudah dikemas. Pilih kurir dan simpan nomor resi, lalu kurir akan mengubah status menjadi Dikirim.
+                </p>
+            @elseif ($pesanan->status === 'shipped')
+                <p style="margin-top:20px; color:#946200;">
+                    Pesanan sedang diantar kurir. Pelanggan akan mengonfirmasi saat pesanan diterima.
+                </p>
             @elseif ($pesanan->status === 'completed')
                 <p style="margin-top:20px; color:green;">
                     Pesanan telah selesai.

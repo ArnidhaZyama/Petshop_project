@@ -16,24 +16,64 @@ use App\Http\Controllers\Customer\HomeController;
 use App\Http\Controllers\Customer\NotificationController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PaymentController;
+use App\Http\Controllers\Customer\PetshopAddressController;
 use App\Http\Controllers\Customer\ProductCatalogController;
 use App\Http\Controllers\Customer\ProductDetailController;
+use App\Http\Controllers\Courier\OrderController as CourierOrderController;
+use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Customer\PetshopAddressController;
 
-// Halaman utama
+
+
+// Halaman utama website
 Route::get('/', function () {
-    if (! Auth::check()) {
-        return redirect()->route('login');
-    }
+    if (Auth::check()) {
+        $role = Auth::user()->role;
 
-    if (Auth::user()->role === 'admin') {
-        return redirect()->route('admin.dashboard');
+        if ($role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($role === 'owner') {
+            return redirect()->route('owner.dashboard');
+        }
+
+        if ($role === 'courier') {
+            return redirect()->route('courier.pesanan.index');
+        }
+
+        if ($role === 'customer') {
+            return redirect()->route('customer.beranda');
+        }
     }
 
     return redirect()->route('customer.beranda');
 })->name('home');
+
+// Halaman khusus Kurir
+    Route::middleware('role:courier')
+        ->prefix('kurir')
+        ->name('courier.')
+        ->group(function () {
+
+            Route::get('/pesanan', [CourierOrderController::class, 'index'])
+                ->name('pesanan.index');
+
+            Route::patch('/pesanan/{id}/ambil', [CourierOrderController::class, 'pickup'])
+                ->whereNumber('id')
+                ->name('pesanan.pickup');
+        });
+
+// Halaman khusus Owner
+    Route::middleware('role:owner')
+        ->prefix('owner')
+        ->name('owner.')
+        ->group(function () {
+
+            Route::get('/dashboard', [OwnerDashboardController::class, 'index'])
+                ->name('dashboard');
+        });
 
 // Login dan Registrasi
 Route::middleware('guest')->group(function () {
@@ -49,8 +89,29 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/register', [AuthController::class, 'register'])
         ->name('register.process');
-
 });
+
+// ==========================================
+// HALAMAN PUBLIK (GUEST DAN CUSTOMER)
+// ==========================================
+
+Route::get('/beranda', [HomeController::class, 'index'])
+    ->name('customer.beranda');
+
+Route::get('/produk', [ProductCatalogController::class, 'index'])
+    ->name('customer.produk.index');
+
+Route::get('/produk/{product}', [ProductDetailController::class, 'show'])
+    ->name('customer.produk.show');
+
+// Tentang Kami
+Route::get('/tentang-kami', function () {
+    return view('customer.tentang');
+})->name('customer.tentang');
+
+// Alamat Petshop
+Route::get('/alamat-petshop', [PetshopAddressController::class, 'index'])
+    ->name('customer.alamat-petshop');
 
 // Halaman yang membutuhkan autentikasi
 Route::middleware('auth')->group(function () {
@@ -109,6 +170,7 @@ Route::middleware('auth')->group(function () {
             Route::resource('produk', ProductController::class)
                 ->except(['show'])
                 ->parameters(['produk' => 'product']);
+
             // CRUD Manajemen Persediaan Produk
             Route::resource('batch', ProductBatchController::class)
                 ->except(['show']);
@@ -157,15 +219,6 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/notifikasi/{id}/baca', [NotificationController::class, 'markAsRead'])
             ->name('customer.notifikasi.baca');
-
-        Route::get('/beranda', [HomeController::class, 'index'])
-            ->name('customer.beranda');
-
-        Route::get('/produk', [ProductCatalogController::class, 'index'])
-            ->name('customer.produk.index');
-
-        Route::get('/produk/{product}', [ProductDetailController::class, 'show'])
-            ->name('customer.produk.show');
 
         // Keranjang Belanja
         Route::get('/keranjang', [CartController::class, 'index'])
@@ -229,14 +282,6 @@ Route::middleware('auth')->group(function () {
             'uploadProof',
         ])->name('customer.pembayaran.upload');
 
-        // Halaman tentang kami
-        Route::get('/tentang-kami', function () {
-            return view('customer.tentang');
-        })->name('customer.tentang');
-
-        // Halaman alamat petshop
-        Route::get('/alamat-petshop', [PetshopAddressController::class, 'index'])
-            ->name('customer.alamat-petshop');
 
     });
 

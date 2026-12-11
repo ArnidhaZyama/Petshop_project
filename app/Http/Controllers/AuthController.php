@@ -22,14 +22,16 @@ class AuthController extends Controller
     }
 
     // Proses login
+
+    // Proses login
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
+            'email'    => 'required|email',
             'password' => 'required',
         ]);
 
-        if (!Auth::attempt($credentials)) {
+        if (! Auth::attempt($credentials)) {
             return back()
                 ->withErrors([
                     'email' => 'Email atau password tidak sesuai.',
@@ -39,27 +41,46 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        if (Auth::user()->role === 'admin') {
+        $role = Auth::user()->role;
+
+        if ($role === 'admin') {
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->route('customer.beranda');
+        if ($role === 'owner') {
+            return redirect()->route('owner.dashboard');
+        }
+        
+        if ($role === 'courier') {
+            return redirect()->route('courier.pesanan.index');
+        }
+
+        if ($role === 'customer') {
+            return redirect()->route('customer.beranda');
+        }
+
+        Auth::logout();
+
+        return redirect()->route('login')
+            ->withErrors([
+                'email' => 'Role akun tidak dikenali.',
+            ]);
     }
 
     // Proses registrasi Customer
     public function register(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
         ]);
 
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
+            'name'     => $data['name'],
+            'email'    => $data['email'],
             'password' => Hash::make($data['password']),
-            'role' => 'customer',
+            'role'     => 'customer',
         ]);
 
         Auth::login($user);
@@ -77,6 +98,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('customer.beranda')
+            ->with('success', 'Kamu berhasil logout.');
     }
 }
