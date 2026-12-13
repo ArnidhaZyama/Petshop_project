@@ -20,8 +20,10 @@ class HomeController extends Controller
         // ID produk yang ingin ditampilkan di Beranda
         $produkPilihan = [1, 2, 3, 4];
 
-        // Mengambil produk pilihan dari database
+        // Mengambil produk pilihan dari database beserta rata-rata & jumlah ulasan
         $products = Product::with('category')
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->whereIn('id', $produkPilihan)
             ->whereHas('category')
             ->orderByRaw(

@@ -105,6 +105,13 @@
         </div>
     @endif
 
+    @if ($errors->any())
+        <div class="detail-alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            {{ $errors->first() }}
+        </div>
+    @endif
+
 
     {{-- TRACKING --}}
     <section class="detail-card">
@@ -329,41 +336,106 @@
         </div>
 
 
+        @php
+            $ulasan = $pesanan->reviews->keyBy('product_id');
+        @endphp
+
         @foreach ($pesanan->items as $item)
 
-            <div class="detail-product">
+            <div class="detail-item">
 
-                <div class="detail-product-image">
+                <div class="detail-product">
 
-                    @if ($item->product && $item->product->image)
-                        <img
-                            src="{{ asset('storage/' . $item->product->image) }}"
-                            alt="{{ $item->product_name }}"
-                            onerror="this.onerror=null;this.src='{{ asset('customer/images/placeholder-product.png') }}';"
-                        >
-                    @else
-                        <div class="product-image-placeholder">
-                            <i class="fas fa-paw"></i>
-                        </div>
-                    @endif
+                    <div class="detail-product-image">
+
+                        @if ($item->product && $item->product->image)
+                            <img
+                                src="{{ asset('storage/' . $item->product->image) }}"
+                                alt="{{ $item->product_name }}"
+                                onerror="this.onerror=null;this.src='{{ asset('customer/images/placeholder-product.png') }}';"
+                            >
+                        @else
+                            <div class="product-image-placeholder">
+                                <i class="fas fa-paw"></i>
+                            </div>
+                        @endif
+
+                    </div>
+
+                    <div class="detail-product-info">
+                        <h3>{{ $item->product_name }}</h3>
+
+                        <p>
+                            {{ $item->quantity }} ×
+                            Rp {{ number_format($item->price, 0, ',', '.') }}
+                        </p>
+
+                        <span>
+                            Subtotal:
+                            <strong>
+                                Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}
+                            </strong>
+                        </span>
+                    </div>
 
                 </div>
 
-                <div class="detail-product-info">
-                    <h3>{{ $item->product_name }}</h3>
+                {{-- ULASAN PRODUK --}}
+                @if ($pesanan->status === 'completed' && $item->product_id)
+                    @php $ulasanItem = $ulasan->get($item->product_id); @endphp
 
-                    <p>
-                        {{ $item->quantity }} ×
-                        Rp {{ number_format($item->price, 0, ',', '.') }}
-                    </p>
+                    <div class="review-box">
+                        @if ($ulasanItem)
 
-                    <span>
-                        Subtotal:
-                        <strong>
-                            Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}
-                        </strong>
-                    </span>
-                </div>
+                            <div class="review-done">
+                                <span class="review-badge">
+                                    <i class="fas fa-check-circle"></i> Sudah Diulas
+                                </span>
+
+                                <span class="review-stars">
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <i class="fas fa-star {{ $i <= $ulasanItem->rating ? 'is-filled' : '' }}"></i>
+                                    @endfor
+                                </span>
+
+                                @if ($ulasanItem->comment)
+                                    <p class="review-comment">{{ $ulasanItem->comment }}</p>
+                                @endif
+                            </div>
+
+                            <details class="review-toggle">
+                                <summary><i class="far fa-edit"></i> Ubah Ulasan</summary>
+
+                                @include('customer.pesanan._form-ulasan', [
+                                    'aksi'         => route('customer.ulasan.update', $ulasanItem->id),
+                                    'metode'       => 'PUT',
+                                    'produkId'     => $item->product_id,
+                                    'itemId'       => $item->id,
+                                    'ratingAwal'   => $ulasanItem->rating,
+                                    'komentarAwal' => $ulasanItem->comment,
+                                    'labelTombol'  => 'Simpan Perubahan',
+                                ])
+                            </details>
+
+                        @else
+
+                            <details class="review-toggle">
+                                <summary><i class="far fa-star"></i> Beri Ulasan</summary>
+
+                                @include('customer.pesanan._form-ulasan', [
+                                    'aksi'         => route('customer.ulasan.store', $pesanan->id),
+                                    'metode'       => 'POST',
+                                    'produkId'     => $item->product_id,
+                                    'itemId'       => $item->id,
+                                    'ratingAwal'   => 0,
+                                    'komentarAwal' => '',
+                                    'labelTombol'  => 'Kirim Ulasan',
+                                ])
+                            </details>
+
+                        @endif
+                    </div>
+                @endif
 
             </div>
 

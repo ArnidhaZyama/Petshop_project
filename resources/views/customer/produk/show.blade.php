@@ -1,4 +1,3 @@
-
 @extends('customer.layout')
 
 @section('judul', 'Detail Produk')
@@ -69,6 +68,28 @@
             </span>
 
             <h1>{{ $product->name }}</h1>
+
+            {{-- RINGKASAN RATING --}}
+            @php
+                $rataRating = $product->averageRating();
+                $jumlahUlasan = $product->reviewsCount();
+                $bintangBulat = (int) round($rataRating);
+            @endphp
+
+            <div class="ringkasan-rating">
+                <div class="bintang-baris" aria-label="Rating {{ $rataRating }} dari 5">
+                    @for ($i = 1; $i <= 5; $i++)
+                        <span class="bintang {{ $i <= $bintangBulat ? 'aktif' : '' }}">★</span>
+                    @endfor
+                </div>
+
+                @if ($jumlahUlasan > 0)
+                    <span class="skor-rating">{{ number_format($rataRating, 1) }} / 5.0</span>
+                    <a href="#ulasan-pelanggan" class="jumlah-ulasan">({{ $jumlahUlasan }} ulasan)</a>
+                @else
+                    <span class="jumlah-ulasan">Belum ada ulasan</span>
+                @endif
+            </div>
 
             <div class="harga-produk">
                 Rp {{ number_format($product->price, 0, ',', '.') }}
@@ -202,7 +223,75 @@
 
     </div>
 
+    {{-- BAGIAN ULASAN PELANGGAN --}}
+    <section id="ulasan-pelanggan" class="kartu-ulasan">
+
+        <div class="header-ulasan">
+            <div>
+                <span class="label-produk">ULASAN PEMBELI</span>
+                <h2>Ulasan Pelanggan</h2>
+            </div>
+
+            @if ($jumlahUlasan > 0)
+                <div class="kotak-skor-besar">
+                    <span class="angka-skor">{{ number_format($rataRating, 1) }}</span>
+                    <div>
+                        <div class="bintang-baris">
+                            @for ($i = 1; $i <= 5; $i++)
+                                <span class="bintang {{ $i <= $bintangBulat ? 'aktif' : '' }}">★</span>
+                            @endfor
+                        </div>
+                        <small>Dari {{ $jumlahUlasan }} ulasan terverifikasi</small>
+                    </div>
+                </div>
+            @endif
+        </div>
+
+        @if ($reviews->isEmpty())
+            <div class="ulasan-kosong">
+                <span>💬</span>
+                <p>Belum ada ulasan untuk produk ini. Jadilah pembeli pertama yang memberikan ulasan setelah pesanan selesai!</p>
+            </div>
+        @else
+            <div class="daftar-ulasan">
+                @foreach ($reviews as $review)
+                    <article class="item-ulasan">
+                        <div class="kepala-item-ulasan">
+                            <div class="pengulas-info">
+                                <div class="avatar-pengulas">
+                                    {{ strtoupper(substr($review->user->name ?? 'P', 0, 1)) }}
+                                </div>
+                                <div>
+                                    <strong>{{ $review->user->name ?? 'Pelanggan' }}</strong>
+                                    <span>{{ $review->created_at->translatedFormat('d M Y') }}</span>
+                                </div>
+                            </div>
+
+                            <div class="bintang-baris">
+                                @for ($i = 1; $i <= 5; $i++)
+                                    <span class="bintang {{ $i <= $review->rating ? 'aktif' : '' }}">★</span>
+                                @endfor
+                            </div>
+                        </div>
+
+                        @if ($review->comment)
+                            <p class="isi-komentar">{{ $review->comment }}</p>
+                        @else
+                            <p class="isi-komentar tanpa-komentar">Pelanggan memberikan rating tanpa komentar tertulis.</p>
+                        @endif
+                    </article>
+                @endforeach
+            </div>
+
+            @if ($reviews->hasPages())
+                <div class="pagination-ulasan">
+                    {{ $reviews->links() }}
+                </div>
+            @endif
+        @endif
+
+    </section>
+
 </main>
 
 @endsection
-    

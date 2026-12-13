@@ -11,5 +11,5 @@ return [
     'whatsapp' => '6281234567890',
 
     'email' => 'halo@petshop.com',
-    'maps_url' => 'https://maps.app.goo.gl/gTFt8Q9sFPfQXmHA8',
+    'maps_url' => 'https://maps.app.goo.gl/FCCxFHwxCD1Lw3ag7',
 ];

@@ -18,8 +18,10 @@ class ProductCatalogController extends Controller
         // Mengambil kategori untuk pilihan filter
         $kategori = Category::orderBy('name')->get();
 
-        // Mengambil produk dan menghitung stok yang masih layak jual
+        // Mengambil produk, stok layak jual, serta rata-rata & jumlah ulasan
         $produk = Product::query()
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
             ->addSelect([
                 'stok_layak' => ProductBatch::selectRaw(
                     'COALESCE(SUM(stock_quantity), 0)'

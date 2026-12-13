@@ -36,4 +36,9 @@ class Payment extends Model
     {
         return $this->belongsTo(Order::class);
     }
+    // Ulasan yang berasal dari pesanan ini
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }

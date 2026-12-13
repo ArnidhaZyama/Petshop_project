@@ -27,4 +27,23 @@ class Product extends Model
     {
         return $this->hasMany(ProductBatch::class);
     }
+    // Relasi produk dengan ulasan
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    // Rata-rata rating dengan 1 desimal (0 jika belum ada ulasan)
+    public function averageRating(): float
+    {
+        $rata = $this->reviews_avg_rating ?? $this->reviews()->avg('rating');
+
+        return round((float) $rata, 1);
+    }
+
+    // Jumlah ulasan
+    public function reviewsCount(): int
+    {
+        return (int) ($this->reviews_count ?? $this->reviews()->count());
+    }
 }

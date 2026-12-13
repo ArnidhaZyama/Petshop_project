@@ -19,6 +19,7 @@ use App\Http\Controllers\Customer\PaymentController;
 use App\Http\Controllers\Customer\PetshopAddressController;
 use App\Http\Controllers\Customer\ProductCatalogController;
 use App\Http\Controllers\Customer\ProductDetailController;
+use App\Http\Controllers\Customer\ReviewController;
 use App\Http\Controllers\Courier\OrderController as CourierOrderController;
 use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
 use App\Http\Controllers\Owner\StaffController;
@@ -275,6 +276,14 @@ Route::middleware('auth')->group(function () {
             CustomerOrderController::class,
             'confirmReceived',
         ])->whereNumber('id')->name('customer.pesanan.confirmReceived');
+                // Ulasan Produk
+        Route::post('/pesanan/{id}/ulasan', [ReviewController::class, 'store'])
+            ->whereNumber('id')
+            ->name('customer.ulasan.store');
+
+        Route::put('/ulasan/{id}', [ReviewController::class, 'update'])
+            ->whereNumber('id')
+            ->name('customer.ulasan.update');
 
         // Pembayaran
         Route::get('/pesanan/{order}/pembayaran', [

@@ -15,14 +15,7 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -35,22 +28,23 @@ class User extends Authenticatable
     {
         return $this->hasMany(Cart::class);
     }
-
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
     }
-
     // Pesanan yang ditugaskan kepada kurir ini
     public function deliveries(): HasMany
     {
         return $this->hasMany(Order::class, 'courier_id');
     }
-
     // Semua pesanan yang dibuat pelanggan ini
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
     }
-    
+    // Ulasan yang ditulis pelanggan ini
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }

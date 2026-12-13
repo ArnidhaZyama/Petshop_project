@@ -44,6 +44,7 @@ class OrderController extends Controller
         $pesanan = Order::with([
             'items.product',
             'payments',
+            'reviews',
         ])
             ->where('user_id', Auth::id())
             ->findOrFail($id);

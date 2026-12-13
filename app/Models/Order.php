@@ -48,4 +48,9 @@ class Order extends Model
         }
         return $nomor;
     }
+    // Relasi pesanan dengan ulasan produk
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
 }

@@ -1,4 +1,3 @@
-
 @extends('customer.layout')
 
 @section('title', 'Katalog Produk')
@@ -126,8 +125,6 @@
                     </p>
                 </div>
 
-                 
-
             </div>
 
 
@@ -176,6 +173,18 @@
                                     {{ $item->name }}
                                 </a>
                             </h3>
+
+                            @if ($item->reviewsCount() > 0)
+                                <div class="card-rating">
+                                    <span class="card-rating-star">★</span>
+                                    <strong>{{ number_format($item->averageRating(), 1) }}</strong>
+                                    <span>({{ $item->reviewsCount() }} ulasan)</span>
+                                </div>
+                            @else
+                                <div class="card-rating is-empty">
+                                    <span>Belum ada ulasan</span>
+                                </div>
+                            @endif
 
                             <div class="produk-price">
                                 Rp {{ number_format($item->price, 0, ',', '.') }}

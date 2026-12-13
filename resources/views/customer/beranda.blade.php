@@ -1,4 +1,3 @@
-
 @extends('customer.layout')
 
 @section('judul', 'Beranda')
@@ -58,6 +57,7 @@
 
     </div>
 </section>
+
 {{-- KEUNGGULAN PETSHOP --}}
 <section class="benefit-section">
     <div class="benefit-container">
@@ -195,6 +195,18 @@
 
                         <h3>{{ $product->name }}</h3>
 
+                        @if ($product->reviewsCount() > 0)
+                            <div class="card-rating">
+                                <span class="card-rating-star">★</span>
+                                <strong>{{ number_format($product->averageRating(), 1) }}</strong>
+                                <span>({{ $product->reviewsCount() }} ulasan)</span>
+                            </div>
+                        @else
+                            <div class="card-rating is-empty">
+                                <span>Belum ada ulasan</span>
+                            </div>
+                        @endif
+
                         <div class="featured-price">
                             Rp {{ number_format($product->price, 0, ',', '.') }}
                         </div>
@@ -222,6 +234,7 @@
 
     </div>
 </section>
+
 {{-- Banner Promosi --}}
 <section class="promo-section">
     <div class="promo-banner">
