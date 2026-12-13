@@ -24,6 +24,7 @@ use App\Http\Controllers\Courier\OrderController as CourierOrderController;
 use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
 use App\Http\Controllers\Owner\StaffController;
 use App\Http\Controllers\Owner\CustomerController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -216,6 +217,14 @@ Route::middleware('auth')->group(function () {
                 OrderController::class,
                 'confirmCodPayment',
             ])->whereNumber('id')->name('pesanan.confirmCodPayment');
+
+            // Moderasi Ulasan Pelanggan
+            Route::get('/ulasan', [AdminReviewController::class, 'index'])
+                ->name('ulasan.index');
+
+            Route::delete('/ulasan/{id}', [AdminReviewController::class, 'destroy'])
+                ->whereNumber('id')
+                ->name('ulasan.destroy');
 
         });
 

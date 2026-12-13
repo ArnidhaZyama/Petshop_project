@@ -69,6 +69,10 @@
                     class="side-link {{ request()->routeIs('admin.kedaluwarsa.*') ? 'active' : '' }}">
                     <span class="side-icon">◷</span><span>Kedaluwarsa</span>
                 </a>
+                <a href="{{ route('admin.ulasan.index') }}"
+                    class="side-link {{ request()->routeIs('admin.ulasan.*') ? 'active' : '' }}">
+                    <span class="side-icon">★</span><span>Ulasan</span>
+                </a>
             </nav>
 
             <div class="sidebar-bottom">
