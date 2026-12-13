@@ -21,11 +21,6 @@
             Ingin melihat produk secara langsung atau berkonsultasi
             seputar hewan kesayanganmu? Kunjungi petshop kami.
         </p>
-
-        <a href="{{ config('petshop.maps_url') }}" target="_blank" rel="noopener" class="about-button">
-            Buka di Google Maps
-            <i class="fas fa-arrow-right"></i>
-        </a>
     </div>
 
     <div class="about-hero-image">
@@ -41,11 +36,11 @@
 {{-- INFORMASI TOKO --}}
 <section class="about-contact">
     <div class="about-contact-content">
-        <span class="about-label">Informasi Toko</span>
-        <h2>Temukan Kami di Sini</h2>
+        <span class="about-label">Hubungi Kami</span>
+        <h2>Ada Pertanyaan atau Butuh Bantuan?</h2>
         <p>
-            Berikut alamat dan jam buka petshop kami.
-            Kami menunggu kedatanganmu dan sahabat berbulumu.
+            Kami siap membantu kamu mendapatkan informasi
+            mengenai produk dan layanan {{ config('petshop.nama') }}.
         </p>
 
         <div class="contact-information">
@@ -68,17 +63,38 @@
             <div class="contact-item">
                 <i class="fas fa-phone-alt"></i>
                 <div>
-                    <strong>Telepon / WhatsApp</strong>
+                    <strong>WhatsApp</strong>
                     <p>{{ config('petshop.telepon') }}</p>
                 </div>
             </div>
+
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <strong>Email</strong>
+                    <p>{{ config('petshop.email') }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:28px;">
+            <a href="https://wa.me/{{ config('petshop.whatsapp') }}?text={{ urlencode('Halo ' . config('petshop.nama') . ', saya ingin bertanya tentang produk.') }}"
+                target="_blank" rel="noopener" class="about-button">
+                <i class="fab fa-whatsapp"></i>
+                Hubungi WhatsApp
+            </a>
+
+            <a href="{{ config('petshop.maps_url') }}" target="_blank" rel="noopener" class="about-button">
+                <i class="fas fa-location-arrow"></i>
+                Buka di Google Maps
+            </a>
         </div>
     </div>
 
     <div class="about-contact-decoration">
         <i class="fas fa-paw"></i>
-        <span>Sampai Jumpa!</span>
-        <p>Kami tunggu kedatanganmu</p>
+        <span>We Love Pets!</span>
+        <p>Care • Love • Happiness</p>
     </div>
 </section>
 

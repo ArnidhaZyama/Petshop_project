@@ -11,6 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}?v=4">
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
     @stack('styles')
 </head>
 
@@ -33,6 +36,39 @@
                     class="side-link {{ request()->routeIs('owner.dashboard') ? 'active' : '' }}">
                     <span class="side-icon">▦</span>
                     <span>Laporan Penjualan</span>
+                </a>
+                <a href="{{ route('owner.staff.index') }}"
+                    class="side-link {{ request()->routeIs('owner.staff.*') ? 'active' : '' }}">
+                    <span class="side-icon">◎</span>
+                    <span>Akun Staf</span>
+                </a>
+                <a href="{{ route('owner.customers.index') }}"
+                    class="side-link {{ request()->routeIs('owner.customers.*') ? 'active' : '' }}">
+                    <span class="side-icon">◉</span>
+                    <span>Data Pelanggan</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-label">BAGIAN LAPORAN</div>
+            <nav class="side-nav">
+                <a href="{{ route('owner.dashboard', request()->only('tahun', 'bulan')) }}#grafik" class="side-link">
+                    <span class="side-icon">◔</span>
+                    <span>Grafik Penjualan</span>
+                </a>
+
+                <a href="{{ route('owner.dashboard', request()->only('tahun', 'bulan')) }}#penjualan-bulanan" class="side-link">
+                    <span class="side-icon">▤</span>
+                    <span>Penjualan per Bulan</span>
+                </a>
+
+                <a href="{{ route('owner.dashboard', request()->only('tahun', 'bulan')) }}#produk-terlaris" class="side-link">
+                    <span class="side-icon">★</span>
+                    <span>Produk Terlaris</span>
+                </a>
+
+                <a href="{{ route('owner.dashboard', request()->only('tahun', 'bulan')) }}#rincian-transaksi" class="side-link">
+                    <span class="side-icon">☰</span>
+                    <span>Rincian Transaksi</span>
                 </a>
             </nav>
 

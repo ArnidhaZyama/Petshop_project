@@ -180,7 +180,7 @@
         <h2>Ada Pertanyaan atau Butuh Bantuan?</h2>
         <p>
             Kami siap membantu kamu mendapatkan informasi
-            mengenai produk dan layanan Petshop.
+            mengenai produk dan layanan {{ config('petshop.nama') }}.
         </p>
 
         <div class="contact-information">
@@ -188,7 +188,15 @@
                 <i class="fas fa-map-marker-alt"></i>
                 <div>
                     <strong>Alamat</strong>
-                    <p>Tambahkan alamat Petshop di sini</p>
+                    <p>{{ config('petshop.alamat') }}</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <strong>Jam Buka</strong>
+                    <p>{{ config('petshop.jam_buka') }}</p>
                 </div>
             </div>
 
@@ -196,7 +204,7 @@
                 <i class="fas fa-phone-alt"></i>
                 <div>
                     <strong>WhatsApp</strong>
-                    <p>Tambahkan nomor WhatsApp Petshop</p>
+                    <p>{{ config('petshop.telepon') }}</p>
                 </div>
             </div>
 
@@ -204,9 +212,22 @@
                 <i class="fas fa-envelope"></i>
                 <div>
                     <strong>Email</strong>
-                    <p>Tambahkan email Petshop di sini</p>
+                    <p>{{ config('petshop.email') }}</p>
                 </div>
             </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:28px;">
+            <a href="https://wa.me/{{ config('petshop.whatsapp') }}?text={{ urlencode('Halo ' . config('petshop.nama') . ', saya ingin bertanya tentang produk.') }}"
+                target="_blank" rel="noopener" class="about-button">
+                <i class="fab fa-whatsapp"></i>
+                Hubungi WhatsApp
+            </a>
+
+            <a href="{{ config('petshop.maps_url') }}" target="_blank" rel="noopener" class="about-button">
+                <i class="fas fa-location-arrow"></i>
+                Buka di Google Maps
+            </a>
         </div>
     </div>
 

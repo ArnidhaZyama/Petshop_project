@@ -3,7 +3,7 @@
     <div class="footer-container">
 
         <div class="footer-brand">
-            <h2>🐾 Petshop.</h2>
+            <h2>🐾 {{ config('petshop.nama') }}.</h2>
             <p>
                 Semua kebutuhan hewan kesayanganmu
                 tersedia di satu tempat.
@@ -32,6 +32,6 @@
     </div>
 
     <div class="footer-bottom">
-        © {{ date('Y') }} Petshop. All Rights Reserved.
+        © {{ date('Y') }} {{ config('petshop.nama') }}. All Rights Reserved.
     </div>
 </footer>

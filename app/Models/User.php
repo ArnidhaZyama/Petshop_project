@@ -2,7 +2,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-
+use App\Models\Order;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -30,12 +30,27 @@ class User extends Authenticatable
             'password'          => 'hashed',
         ];
     }
+
     public function carts()
     {
         return $this->hasMany(Cart::class);
     }
+
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
     }
+
+    // Pesanan yang ditugaskan kepada kurir ini
+    public function deliveries(): HasMany
+    {
+        return $this->hasMany(Order::class, 'courier_id');
+    }
+
+    // Semua pesanan yang dibuat pelanggan ini
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+    
 }
